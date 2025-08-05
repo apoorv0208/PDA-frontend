@@ -17,21 +17,22 @@ const BackgroundAnimation = () => {
         this.y = y;
         this.vx = Math.random() * 2 - 1;
         this.vy = Math.random() * 2 - 1;
-        this.radius = 2;
+        this.radius = 1.5; // Smaller radius for subtle effect
       }
 
       move() {
         this.x += this.vx;
         this.y += this.vy;
 
-        if (this.x <= 0 || this.x >= width) this.vx *= -1;
-        if (this.y <= 0 || this.y >= height) this.vy *= -1;
+        // Soft border collision
+        if (this.x <= 0 || this.x >= width) this.vx *= -0.8;
+        if (this.y <= 0 || this.y >= height) this.vy *= -0.8;
       }
 
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "#facc15";
+        ctx.fillStyle = "#00ff00"; // Neon green
         ctx.fill();
       }
     }
@@ -50,12 +51,12 @@ const BackgroundAnimation = () => {
           let dy = particles[i].y - particles[j].y;
           let distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 150) {
+          if (distance < 120) { // Reduced connection distance
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = "rgba(250, 204, 21, 0.3)";
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = `rgba(0, 255, 0, ${0.2 - (distance/120)*0.2})`; // Dynamic opacity
+            ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
@@ -63,7 +64,10 @@ const BackgroundAnimation = () => {
     }
 
     function animate() {
-      ctx.clearRect(0, 0, width, height);
+      // Fill with black background
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, width, height);
+      
       particles.forEach((particle) => {
         particle.move();
         particle.draw();
@@ -72,22 +76,27 @@ const BackgroundAnimation = () => {
       requestAnimationFrame(animate);
     }
 
-    createParticles(80);
+    createParticles(100); // Increased particle count
     animate();
 
-    window.addEventListener("resize", () => {
+    const handleResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      createParticles(80);
-    });
+      createParticles(100);
+    };
+
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.removeEventListener("resize", () => {});
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
   return (
-    <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full"></canvas>
+    <canvas 
+      ref={canvasRef} 
+      className="absolute top-0 left-0 w-full h-full bg-black"
+    ></canvas>
   );
 };
 

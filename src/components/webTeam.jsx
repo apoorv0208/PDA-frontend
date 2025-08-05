@@ -6,7 +6,7 @@ const teamMembers = [
   {
     name: "Ishwari Gadaewar",
     role: "Frontend Developer",
-    image: "https://via.placeholder.com/150",
+    image: "/Team/Ishwari.jpg",
   },
   {
     name: "Vaishnavi Chavhan",
@@ -14,9 +14,9 @@ const teamMembers = [
     image: "/Team/Vaishnavi.jpg",
   },
   {
-    name: "Apoorva Anasane",
+    name: "Apoorv Anasane",
     role: "Backend Developer",
-    image: "https://via.placeholder.com/150",
+    image: "/Team/apoorv.jpg",
   },
 ];
 

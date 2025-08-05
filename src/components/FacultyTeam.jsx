@@ -1,15 +1,15 @@
 import React from "react";
-import NavBar from "../components/NavBar";
+import NavBar from "../admin/NavBar";
 import Footer from "./Footer";
 
 const teamMembers = [
   {
     name: "Sachin Pande",
-    image: "https://via.placeholder.com/150",
+    image: "/Team/sachinsir.jpg",
   },
   {
     name: "Amruta Awati",
-    image: "https://via.placeholder.com/150",
+    image: "/Team/amrutamam.jpg",
   },
 ];
 

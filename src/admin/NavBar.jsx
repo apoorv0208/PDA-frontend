@@ -11,10 +11,7 @@ const NavBar = () => {
         <img src="/pda-logo.png" alt="Logo 2" className="h-12" />
       </div>
       <div className="flex space-x-4">
-        <button className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
-          Reports
-        </button>
-        <button onClick={() => navigate("/")} className="bg-yellow-500 text-black px-4 py-2 rounded-lg hover:bg-yellow-600">
+        <button onClick={() => navigate("/")} className="bg-blue-500 text-black px-4 py-2 rounded-lg hover:bg-blue-600">
           Home
         </button>
       </div>

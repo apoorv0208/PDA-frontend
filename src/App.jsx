@@ -5,6 +5,7 @@ import WebTeam from "./components/webTeam";
 import CoreTeam from "./components/CoreTeam";
 import FacultyTeam from "./components/FacultyTeam";
 import AdminLogin from './admin/AdminLogin';
+import AdminHomePage from './admin/AdminHomePage';
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
         <Route path="/Coreteam" element={<CoreTeam />} />
         <Route path="/FacultyTeam" element={<FacultyTeam />} />
         <Route path="/AdminLogin" element={<AdminLogin />} />
+        <Route path="/AdminHomePage" element={<AdminHomePage />} />
       </Routes>
     </Router>
   );
